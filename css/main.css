@@ -1849,6 +1849,21 @@ body {
   outline-offset: -3px;
 }
 
+/* GLightbox assumes 16:9; the ADHD Room promo is a 9:16 video */
+.gslide-video:has([src$="adhdroom.mp4"]) {
+  width: min(90vw, 48vh) !important;
+  margin-inline: auto;
+  max-width: none !important;
+}
+
+.gslide-video:has([src$="adhdroom.mp4"]) :is(.gvideo-wrapper, .plyr, .plyr__video-wrapper, video) {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0;
+  aspect-ratio: 9 / 16 !important;
+}
+
 .startup-card-content {
   position: relative;
   z-index: 2;
